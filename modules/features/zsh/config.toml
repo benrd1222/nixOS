@@ -1,0 +1,114 @@
+# oh-my-posh prompt.
+#
+# Named colours (magenta, green, lightBlue, ...) are the terminal's ANSI
+# colours, so they follow the nordic.nvim table kitty is given in
+# features/kitty. The prompt character is Aurora magenta, as in the original. Only the
+# separators use a fixed hex value (Nord gray, #4C566A).
+#
+# Layout: [devenv shells |] [ssh host |] [venv |] [nix-shell |] path  git
+#         prompt character on its own line, command duration on the right.
+
+console_title_template = '{{ .Shell }} in {{ .Folder }}'
+version = 3
+final_space = true
+
+[secondary_prompt]
+template = '❯❯ '
+foreground = 'magenta'
+background = 'transparent'
+
+[transient_prompt]
+template = '❯ '
+background = 'transparent'
+foreground_templates = ['{{if gt .Code 0}}red{{end}}', '{{if eq .Code 0}}magenta{{end}}']
+
+[[blocks]]
+type = 'prompt'
+alignment = 'left'
+newline = true
+
+[[blocks.segments]] # devenv shells, from DEVSHELL_NAME = "name/colour|name/colour"
+type = 'text'
+style = 'plain'
+template = '''
+{{- if .Env.DEVSHELL_NAME -}}
+{{- $parts := split "|" .Env.DEVSHELL_NAME -}}
+{{- range $part := $parts -}}
+{{- if $part -}}
+{{- $sub := split "/" $part -}}
+{{- if eq (len $sub) 2 -}}
+<{{ index $sub "_1" }}>{{ index $sub "_0" }}</> <#4C566A>| </>
+{{- end -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}
+'''
+
+[[blocks.segments]] # Hostname, only over SSH (the original showed it for one named server)
+type = 'text'
+style = 'plain'
+template = '{{ if .Env.SSH_CONNECTION }}<green>󰒋 {{ .HostName }}</> <#4C566A>|</> {{ end }}'
+
+[[blocks.segments]] # Python venv
+type = 'text'
+style = 'plain'
+template = '{{ if .Env.VIRTUAL_ENV }}<yellow>🐍 venv</> <#4C566A>|</> {{ end }}'
+
+[[blocks.segments]] # Nix shell indicator
+type = 'text'
+style = 'plain'
+template = '{{ if and .Env.IN_NIX_SHELL (not .Env.DEVSHELL_NAME) }}<lightBlue> nsh</> <#4C566A>|</> {{ end }}'
+
+[[blocks.segments]]
+template = '{{ .Path }}'
+foreground = 'lightBlue'
+background = 'transparent'
+type = 'path'
+style = 'plain'
+
+[blocks.segments.properties]
+cache_duration = 'none'
+style = 'full'
+
+[[blocks.segments]]
+template = ' {{ .HEAD }}{{ if or (.Working.Changed) (.Staging.Changed) }}<yellow> *</>{{ end }} <cyan>{{ if gt .Behind 0 }}󰁅{{ end }}{{ if gt .Ahead 0 }}󰁝{{ end }}</>'
+foreground = 'green'
+background = 'transparent'
+type = 'git'
+style = 'plain'
+
+[blocks.segments.properties]
+branch_icon = ' '
+cache_duration = 'none'
+commit_icon = '@'
+fetch_status = true
+
+[[blocks]]
+type = 'rprompt'
+overflow = 'hidden'
+
+[[blocks.segments]]
+template = '{{ .FormattedMs }}'
+foreground = 'yellow'
+background = 'transparent'
+type = 'executiontime'
+style = 'plain'
+
+[blocks.segments.properties]
+cache_duration = 'none'
+threshold = 5000
+
+[[blocks]]
+type = 'prompt'
+alignment = 'left'
+newline = true
+
+[[blocks.segments]]
+template = '❯'
+background = 'transparent'
+type = 'text'
+style = 'plain'
+foreground_templates = ['{{if gt .Code 0}}red{{end}}', '{{if eq .Code 0}}magenta{{end}}']
+
+[blocks.segments.properties]
+cache_duration = 'none'

@@ -1,0 +1,14 @@
+# devenv
+.devenv*
+devenv.local.nix
+.direnv
+.pre-commit-config.yaml
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# R CMD build / check output
+*.Rcheck/
+*.tar.gz

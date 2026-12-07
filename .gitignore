@@ -1,3 +1,6 @@
-/result
-Session.vim
+result
+result-*
+.direnv
 .session
+
+notes

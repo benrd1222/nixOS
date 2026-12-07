@@ -5,10 +5,11 @@
 }: {
   flake.nixosConfigurations.msibd = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
-      system
-      user
-      networking
-      bootloader
+      desktop
+      laptopConfiguration
+      development
+      gaming
+      upower
     ];
   };
 }

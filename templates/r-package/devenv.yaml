@@ -1,0 +1,5 @@
+inputs:
+  nix:
+    url: path:/home/benjad/nixOS
+  nixpkgs:
+    follows: nix/nixpkgs

@@ -1,0 +1,130 @@
+# otter-launcher configuration, for the current (ratatui-based) release.
+
+[general]
+height = 0
+empty_module = "app"
+default_module = "app"
+alternative_module = ""
+control_module = ""
+exec_cmd = "zsh -c"
+vi_mode = true
+cheatsheet_entry = "?"
+cheatsheet_viewer = "less -R; clear"
+external_editor = "nvim" 
+
+[interface]
+padding = [1, 2, 1, 2]
+header = "$USER@$HOSTNAME"
+header_color = "@ACCENT@"
+# input field
+prompt_sign = "> "
+prompt_sign_color = "@ACCENT@"
+placeholder = "execute"
+placeholder_color = "darkgray"
+# suggestions
+suggestion_mode = "list" 
+suggestion_position = "bottom"
+prefix_color = "yellow"
+prefix_padding = 3
+description_color = "reset"
+selection_prefix = "▌ "
+selection_prefix_color = "red"
+inverse_selection = true
+list_prefix = "  "
+list_prefix_color = "reset"
+indicator_args = " *" # marks modules that take an argument
+indicator_bare = ""
+indicator_color = "red"
+scrollbar = true
+# line between the input field and the list
+separator = true
+separator_label = " launch "
+separator_color = "darkgray"
+
+[image]
+format = "kitty" 
+path = "@IMAGE_PATH@" 
+width = @IMAGE_COLUMNS@ 
+position = "left" 
+padding = [0, 2, 0, 0]
+
+# Modules. Programs are started with `niri msg action spawn` so that they are
+# children of the compositor and stay open when the launcher window closes.
+
+[[modules]]
+description = "programs"
+prefix = "app"
+cmd = """
+choice="$(fsel --no-exec)"
+[ -n "$choice" ] && niri msg action spawn -- sh -c "$choice"
+"""
+
+[[modules]]
+description = "bluetooth"
+prefix = "bl"
+cmd = """
+niri msg action set-window-width 650
+niri msg action set-window-height 400
+niri msg action center-window
+bluetui
+"""
+
+[[modules]]
+description = "nixos wiki"
+prefix = "nw"
+cmd = """
+niri msg action spawn -- firefox --new-window "https://wiki.nixos.org/w/index.php?search={}"
+"""
+with_argument = true
+url_encode = true
+unbind_proc = true
+
+[[modules]]
+description = "nixpkgs"
+prefix = "nix"
+cmd = """
+niri msg action spawn -- firefox --new-window "https://search.nixos.org/packages?query={}"
+"""
+with_argument = true
+url_encode = true
+unbind_proc = true
+
+[[modules]]
+description = "youtube"
+prefix = "y"
+cmd = """
+niri msg action spawn -- firefox --new-window "https://www.youtube.com"
+"""
+with_argument = false
+url_encode = true
+unbind_proc = true
+
+[[modules]]
+description = "whatsapp"
+prefix = "w"
+cmd = """
+niri msg action spawn -- firefox --new-window "https://web.whatsapp.com"
+"""
+with_argument = false
+url_encode = true
+unbind_proc = true
+
+[[modules]]
+description = "whatsapp"
+prefix = "c"
+cmd = """
+niri msg action spawn -- firefox --new-window "https://canvas.it.umich.edu/"
+"""
+with_argument = false
+url_encode = true
+unbind_proc = true
+
+[[modules]]
+description = "google search"
+prefix = "gg"
+cmd = """
+niri msg action spawn -- firefox --new-window "https://www.google.com/search?q={}"
+"""
+with_argument = true
+url_encode = true
+unbind_proc = true

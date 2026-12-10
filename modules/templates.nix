@@ -1,5 +1,5 @@
 # Project templates, all set up for devenv. Start a project with:
-#   nix flake init -t ~/nord-nixos#template_name
+#   nix flake init -t ~/nixOS#template_name
 #   devenv allow
 #
 # The template folders live in ../templates, outside modules/ to avoid import-tree loading them

@@ -13,5 +13,9 @@
       path = ../templates/r-package;
       description = "R package development: devtools, testthat, roxygen2 and check/test/doc commands, through devenv";
     };
+    rust = {
+      path = ../templates/rust;
+      description = "Rust project through devenv (cargo, clippy, rustfmt, rust-analyzer)";
+    };
   };
 }
